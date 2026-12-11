@@ -20,7 +20,7 @@ Projeto académico desenvolvido no âmbito do CTeSP em Tecnologias e Programaç�
   <img src="MealBudgetApp/design/home-preview.png" alt="Ecrã inicial do MealBudget" width="300" />
 </p>
 
-Consulta o [design no Figma](https://www.figma.com/design/WUnCDnAidPCJ89oPbM9jNP/Untitled?node-id=0-1) ou o [mockup em SVG](MealBudgetApp/design/mealbudget-home.svg).
+Consulta o [design no Figma](https://www.figma.com/design/WUnCDnAidPCJ89oPbM9jNP/Untitled?node-id=0-1) .
 
 ## ✨ Funcionalidades
 
