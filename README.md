@@ -1,12 +1,11 @@
-[README.md](https://github.com/user-attachments/files/36227775/README.md)
-# 🍽️ MealBudget
+# MealBudget
 
 ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Estado](https://img.shields.io/badge/Estado-Em_desenvolvimento-orange?style=for-the-badge)
 
-## 📖 Sobre o projeto
+## Sobre o projeto
 
 O **MealBudget** é uma aplicação móvel que ajuda os utilizadores a planear refeições semanais, organizar listas de compras e controlar o orçamento alimentar.
 
@@ -14,15 +13,15 @@ O objetivo é simplificar a organização das refeições, reduzir o desperdíci
 
 Projeto académico desenvolvido no âmbito do CTeSP em Tecnologias e Programação de Sistemas de Informação, no Instituto Politécnico de Setúbal (IPS).
 
-## 📱 Interface da aplicação
+## Interface da aplicação
 
 <p align="center">
   <img src="MealBudgetApp/design/home-preview.png" alt="Ecrã inicial do MealBudget" width="300" />
 </p>
 
-Consulta o [design no Figma](https://www.figma.com/design/WUnCDnAidPCJ89oPbM9jNP/Untitled?node-id=0-1) .
+Consulta o [design no Figma](https://www.figma.com/design/WUnCDnAidPCJ89oPbM9jNP/Untitled?node-id=0-1).
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - Planeamento semanal de almoços e jantares.
 - Consulta de receitas e respetivos ingredientes.
@@ -35,7 +34,7 @@ Consulta o [design no Figma](https://www.figma.com/design/WUnCDnAidPCJ89oPbM9jNP
 - Suporte para português e inglês.
 - Interface adaptável a diferentes tamanhos de ecrã.
 
-## 🛠️ Tecnologias utilizadas
+## Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
 | --- | --- |
@@ -48,7 +47,7 @@ Consulta o [design no Figma](https://www.figma.com/design/WUnCDnAidPCJ89oPbM9jNP
 | Figma | Design e prototipagem |
 | Git e GitHub | Controlo de versões e colaboração |
 
-## 🚀 Instalação e execução
+## Instalação e execução
 
 **Pré-requisitos:** Git, Node.js 24 LTS (24.3 ou superior) e npm.
 
@@ -68,24 +67,26 @@ Para executar a versão web:
 npm run web
 ```
 
-## 📂 Estrutura do projeto
+## Estrutura do projeto
 
 ```text
 MealBudgetApp/
 ├── assets/           # Imagens e recursos
 ├── design/           # Mockups e capturas de ecrã
 ├── src/
-│   ├── app/          # Ecrãs e navegação
+│   ├── app/          # Ecrãs e navegação (Expo Router)
 │   ├── components/   # Componentes reutilizáveis
 │   ├── data/         # Receitas e catálogo de exemplo
-│   ├── domain/       # Lógica de negócio
-│   └── state/        # Estado e armazenamento local
+│   ├── domain/       # Cálculos do plano, calendário e códigos de barras
+│   ├── i18n/         # Textos em português e inglês
+│   ├── state/        # Estado da app e armazenamento local
+│   └── theme.ts      # Cores e estilos partilhados
 ├── tests/            # Testes automatizados
 ├── app.json          # Configuração do Expo
 └── package.json      # Dependências e scripts
 ```
 
-## 🧪 Testes e qualidade do código
+## Testes e qualidade do código
 
 A partir da pasta `MealBudgetApp`:
 
@@ -93,11 +94,12 @@ A partir da pasta `MealBudgetApp`:
 npm run typecheck
 npm run lint
 npm test
+npm run format   # formata o código com o Prettier
 ```
 
-Os testes abrangem o cálculo de custos, quantidades, embalagens, validação de dados e calendário. A leitura física de códigos de barras deve ser testada num dispositivo Android ou iOS.
+Os testes abrangem o cálculo de custos, quantidades e embalagens, a validação do orçamento e dos dados guardados e o calendário. A leitura física de códigos de barras deve ser testada num dispositivo Android ou iOS.
 
-## 📌 Estado do desenvolvimento
+## Estado do desenvolvimento
 
 - [x] Ecrã inicial e navegação
 - [x] Planeamento semanal demonstrativo
@@ -113,7 +115,7 @@ Os testes abrangem o cálculo de custos, quantidades, embalagens, validação de
 
 > **Nota:** Atualmente, as receitas e os preços são demonstrativos. O catálogo de preços é datado de 10/12/2026 e não está ligado a supermercados. O orçamento não gera automaticamente novas receitas e a leitura de códigos não identifica produtos através de uma API externa. As receitas ainda não incluem validação de alergénios.
 
-## 👥 Equipa de desenvolvimento
+## Equipa de desenvolvimento
 
 | Membro |
 | --- |
@@ -122,7 +124,7 @@ Os testes abrangem o cálculo de custos, quantidades, embalagens, validação de
 | Adam Afoulous |
 | Guilherme Herdy |
 
-## 📚 Referências e licenças
+## Referências e licenças
 
 - [React Native](https://reactnative.dev/)
 - [Expo](https://docs.expo.dev/)

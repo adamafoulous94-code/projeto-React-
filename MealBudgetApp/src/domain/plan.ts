@@ -1,60 +1,92 @@
-import { ingredients, Language, Recipe, recipes, weeklyPlan } from '../data/catalogue';
+import {
+  getIngredient,
+  getRecipe,
+  Ingredient,
+  ingredients,
+  Recipe,
+  weeklyPlan,
+} from '../data/catalogue';
 
-export type PlanSettings = { budgetCents: number; people: number; mealsPerDay: 1 | 2 };
-export type ShoppingItem = (typeof ingredients)[number] & { quantity: number; packs: number; totalCents: number };
-export const defaultPlan: PlanSettings = { budgetCents: 8000, people: 2, mealsPerDay: 2 };
+export type MealsPerDay = 1 | 2;
 
-export function mealsForDay(day: number, mealsPerDay: number) {
-  return weeklyPlan[day].slice(0, mealsPerDay).map(id => recipes.find(recipe => recipe.id === id)!);
+export type PlanSettings = {
+  budgetCents: number;
+  people: number;
+  mealsPerDay: MealsPerDay;
+};
+
+export type Meal = { type: 'lunch' | 'dinner'; recipe: Recipe };
+
+export type ShoppingItem = Ingredient & {
+  quantity: number;
+  packs: number;
+  totalCents: number;
+};
+
+export const MAX_PEOPLE = 12;
+const MAX_BUDGET_CENTS = 10_000_00;
+
+export const defaultPlan: PlanSettings = { budgetCents: 80_00, people: 2, mealsPerDay: 2 };
+
+export function isValidPlan(value: unknown): value is PlanSettings {
+  if (!value || typeof value !== 'object') return false;
+
+  const { budgetCents, people, mealsPerDay } = value as PlanSettings;
+  const validBudget =
+    Number.isInteger(budgetCents) && budgetCents > 0 && budgetCents <= MAX_BUDGET_CENTS;
+  const validPeople = Number.isInteger(people) && people >= 1 && people <= MAX_PEOPLE;
+
+  return validBudget && validPeople && (mealsPerDay === 1 || mealsPerDay === 2);
 }
 
-export function shoppingForPlan(settings: PlanSettings): ShoppingItem[] {
+// Converte o que o utilizador escreveu ("80", "80,5", "80.50") em cêntimos.
+export function parseBudget(input: string) {
+  const normalized = input.trim().replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
+
+  const cents = Math.round(Number(normalized) * 100);
+  return cents > 0 && cents <= MAX_BUDGET_CENTS ? cents : null;
+}
+
+export function mealsForDay(day: number, mealsPerDay: MealsPerDay): Meal[] {
+  const { lunch, dinner } = weeklyPlan[day];
+  const meals: Meal[] = [{ type: 'lunch', recipe: getRecipe(lunch) }];
+  if (mealsPerDay === 2) meals.push({ type: 'dinner', recipe: getRecipe(dinner) });
+  return meals;
+}
+
+export function buildShoppingList({
+  people,
+  mealsPerDay,
+}: Pick<PlanSettings, 'people' | 'mealsPerDay'>): ShoppingItem[] {
+  // Soma primeiro a semana toda e só depois arredonda, para não comprar embalagens a mais.
   const quantities = new Map<string, number>();
-  for (let day = 0; day < 7; day++) {
-    for (const recipe of mealsForDay(day, settings.mealsPerDay)) {
-      for (const ingredient of recipe.ingredients) {
-        quantities.set(ingredient.id, (quantities.get(ingredient.id) ?? 0) + ingredient.quantity * settings.people);
+  weeklyPlan.forEach((_, day) => {
+    for (const { recipe } of mealsForDay(day, mealsPerDay)) {
+      for (const { id, quantity } of recipe.ingredients) {
+        quantities.set(id, (quantities.get(id) ?? 0) + quantity * people);
       }
     }
-  }
-  return ingredients.filter(ingredient => quantities.has(ingredient.id)).map(ingredient => {
-    const quantity = quantities.get(ingredient.id)!;
-    const packs = Math.ceil(quantity / ingredient.packSize);
-    return { ...ingredient, quantity, packs, totalCents: packs * ingredient.priceCents };
   });
+
+  return ingredients
+    .filter((ingredient) => quantities.has(ingredient.id))
+    .map((ingredient) => {
+      const quantity = quantities.get(ingredient.id) ?? 0;
+      const packs = Math.ceil(quantity / ingredient.packSize);
+      return { ...ingredient, quantity, packs, totalCents: packs * ingredient.priceCents };
+    });
 }
 
-export function recipeCostCents(recipe: Recipe, portions = 1) {
-  return Math.round(recipe.ingredients.reduce((sum, item) => {
-    const ingredient = ingredients.find(entry => entry.id === item.id)!;
-    return sum + item.quantity / ingredient.packSize * ingredient.priceCents;
-  }, 0) * portions);
+export function sumCents(items: ShoppingItem[]) {
+  return items.reduce((sum, item) => sum + item.totalCents, 0);
 }
 
-export function money(cents: number, language: Language) {
-  return new Intl.NumberFormat(language === 'pt' ? 'pt-PT' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(cents / 100);
-}
-
-export function weekDates(now = new Date()) {
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
-  return Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(monday);
-    date.setDate(monday.getDate() + index);
-    return date;
-  });
-}
-
-export function weekLabel(dates: Date[], language: Language) {
-  const locale = language === 'pt' ? 'pt-PT' : 'en-GB';
-  const format = (date: Date) => `${date.getDate()} ${new Intl.DateTimeFormat(locale, { month: 'short' }).format(date)}`;
-  return `${format(dates[0])} – ${format(dates[6])}`;
-}
-
-export function validPlan(value: unknown): value is PlanSettings {
-  if (!value || typeof value !== 'object') return false;
-  const plan = value as PlanSettings;
-  return Number.isInteger(plan.budgetCents) && plan.budgetCents > 0 && plan.budgetCents <= 1000000
-    && Number.isInteger(plan.people) && plan.people >= 1 && plan.people <= 12
-    && (plan.mealsPerDay === 1 || plan.mealsPerDay === 2);
+// Custo só do que a receita gasta, sem arredondar para embalagens inteiras.
+export function recipeCostCents(recipe: Recipe, people = 1) {
+  const costPerPerson = recipe.ingredients.reduce((sum, { id, quantity }) => {
+    const { packSize, priceCents } = getIngredient(id);
+    return sum + (quantity / packSize) * priceCents;
+  }, 0);
+  return Math.round(costPerPerson * people);
 }

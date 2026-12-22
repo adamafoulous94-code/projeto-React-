@@ -1,0 +1,105 @@
+export const pt = {
+  common: {
+    goBack: 'Voltar',
+    people: (count: number) => `${count} ${count === 1 ? 'pessoa' : 'pessoas'}`,
+    mealsPerDay: (count: number) => `${count} ${count === 1 ? 'refeição/dia' : 'refeições/dia'}`,
+    storageError:
+      'Não foi possível guardar os dados neste dispositivo. As alterações podem perder-se ao fechar a app.',
+  },
+  tabs: {
+    home: 'Início',
+    shopping: 'Compras',
+    settings: 'Definições',
+  },
+  meals: {
+    lunch: 'Almoço',
+    dinner: 'Jantar',
+  },
+  budget: {
+    label: 'COMPRA SEMANAL ESTIMADA',
+    limit: (amount: string) => `de ${amount}`,
+    used: 'Orçamento utilizado',
+    over: (amount: string) => `${amount} acima do teu orçamento`,
+    under: (amount: string) => `${amount} abaixo do teu orçamento`,
+  },
+  home: {
+    tagline: 'MENOS CONTAS. MAIS SABOR.',
+    title: 'A tua semana,\nbem servida.',
+    editPlan: 'Editar plano semanal',
+    weekdayInitials: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+    costPerPerson: (amount: string) => `${amount}/pessoa`,
+    sampleNote: 'Plano de exemplo. Receitas, fotos e preços ilustrativos.',
+  },
+  shopping: {
+    title: 'Lista de compras',
+    weekTotal: 'Total da semana',
+    progress: (done: number, total: number) => `${done}/${total} produtos no cesto`,
+    scan: 'Ler código de barras',
+    needed: (amount: string) => `precisas de ${amount}`,
+    uncheckAll: 'Desmarcar produtos',
+    priceNote: (date: string) =>
+      `Os valores contam embalagens inteiras e não descontam o que já tens em casa. Preços de exemplo, de ${date}.`,
+  },
+  settings: {
+    title: 'Definições',
+    language: 'Idioma',
+    weeklyPlan: 'Plano semanal',
+    editPlan: 'Editar plano',
+    demoTitle: 'Versão de demonstração',
+    demoText:
+      'O plano e os preços são de exemplo. Ainda não há contas de utilizador, preferências, alergias nem ligação a supermercados.',
+  },
+  plan: {
+    title: 'Editar plano',
+    budget: 'Orçamento semanal (€)',
+    budgetLabel: 'Orçamento semanal em euros',
+    budgetError: 'Indica um valor entre 0,01 € e 10 000 €, com até duas casas decimais.',
+    people: 'Pessoas',
+    fewerPeople: 'Menos uma pessoa',
+    morePeople: 'Mais uma pessoa',
+    mealsPerDay: 'Refeições por dia',
+    lunchOnly: 'Só almoço',
+    lunchAndDinner: 'Almoço e jantar',
+    estimate: (amount: string) => `${amount} de compra estimada`,
+    estimateNote:
+      'As quantidades mudam com o número de pessoas e de refeições. O orçamento serve só de limite: não altera as receitas.',
+    uncheckWarning: 'Ao guardar, a lista é recalculada e os produtos ficam por assinalar.',
+    save: 'Guardar alterações',
+  },
+  recipe: {
+    title: 'Receita',
+    notFound: 'Não encontrámos esta receita.',
+    goToPlan: 'Ir para o plano',
+    cost: (amount: string) => `${amount} por esta refeição`,
+    costNote: 'Custo só das quantidades usadas. Na lista de compras contam as embalagens inteiras.',
+    ingredients: 'Ingredientes',
+    steps: 'Preparação',
+    allergyWarning:
+      'Receita e fotografia ilustrativas. A app ainda não filtra alergias: confirma os ingredientes, os rótulos e os avisos de contaminação cruzada.',
+    viewShopping: 'Ver lista de compras',
+  },
+  scan: {
+    title: 'Ler um produto',
+    instructions: 'Aponta para um código de barras ou escreve-o abaixo.',
+    barcode: 'Código de barras',
+    useCode: 'Usar este código',
+    invalidCode: 'Escreve um código de barras com 8 a 14 algarismos.',
+    webOnly: 'A câmara só funciona na app Android/iOS. Aqui podes escrever o código.',
+    cameraFailed: 'Não foi possível abrir a câmara. Podes escrever o código abaixo.',
+    cameraPrivacy: 'A câmara só é usada para ler o código de barras. Não guardamos fotografias.',
+    allowCamera: 'Permitir câmara',
+    openSettings: 'Abrir definições do telemóvel',
+    permissionFailed: 'Não foi possível pedir acesso à câmara. Escreve o código à mão.',
+    codeRead: 'CÓDIGO LIDO',
+    checkedOff: (product: string) => `${product}: assinalado na lista.`,
+    notInList: (product: string) => `${product}: não faz parte da lista desta semana.`,
+    chooseProduct: 'Que produto é este?',
+    chooseProductHint:
+      'Ainda não conhecemos este código. Escolhe o produto e da próxima vez já o reconhecemos.',
+    scanAnother: 'Ler outro produto',
+    backToShopping: 'Voltar às compras',
+    cancel: 'Cancelar leitura',
+  },
+};
+
+export type Strings = typeof pt;
